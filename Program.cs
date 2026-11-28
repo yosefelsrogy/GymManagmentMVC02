@@ -27,7 +27,7 @@ namespace GymManagmentMVC02
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Plan}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
