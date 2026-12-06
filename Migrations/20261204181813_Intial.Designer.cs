@@ -5,21 +5,19 @@ using GymManagmentMVC02.Models.Configurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace GymManagmentMVC02.Models.Migrations;
+namespace GymManagmentMVC02.Migrations;
 
 [DbContext(typeof(GymDbContext))]
-partial class GymDbContextModelSnapshot : ModelSnapshot
+[Migration("20261204181813_Intial")]
+partial class _20261204181813_Intial
 {
-    // If you encounter a merge conflict in the line below, it means you need to
-    // discard one of the migration branches and recreate its migrations on top of
-    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261124190225_IntialCreate";
-
-    protected override void BuildModel(ModelBuilder modelBuilder)
+    /// <inheritdoc />
+    protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
@@ -158,6 +156,7 @@ partial class GymDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<decimal>("Price")
+                    .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
 
                 b.Property<DateTime>("UpdatedAt")

@@ -1,11 +1,11 @@
 ﻿
-@model IEnumerable<Plans>
+@model IEnumerable<GetEditPlanVm>
 
 @{
     ViewData["Title"] = "Plans"; 
 }
 
-            <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
+
             <main class="content">
 
                 <div class="page-head">
@@ -37,8 +37,6 @@
             @foreach (var plan in Model)
             {
 
-                <div class="card-r plan-card">
-
 
                     <div class="card-r plan-card inactive">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
@@ -53,21 +51,20 @@
 
                             @if (plan.IsActive)
                             {
-                                <form action="#" method="post" style="flex:1;display:flex" data-confirm ="deactivate @plan.Name? ">
+                                <form asp-controller="Plan" asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post" style="flex:1;display:flex" data-confirm ="deActivate @plan.Name? ">
                                     <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
-                                    <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i>InActivate</button>
+                                    <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i>DeActivate</button>
                                 </form>
                             }
                             else
                             {
-
-                                <button type="submit" class="btn-r btn-soft-ok btn-sm-r" style="flex:1"><i class="bi bi-play-circle"></i>Activate</button>
+                                <form asp-controller="Plan" asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post" style=" flex:1;display:flex" data-confirm="Activate @plan.Name? " >        
+                                <button type="submit" class="btn-r btn-soft-ok btn-sm-r"  style="flex:1"><i class="bi bi-play-circle"></i>Activate</button>
+                                </form>
                             }
 
                         </div>
                     </div>
-
-                </div>
             }
         </div>                
 

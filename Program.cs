@@ -1,3 +1,10 @@
+using GymManagmentMVC02.Models.Configurations;
+using GymManagmentMVC02.Repositories.Implemintations;
+using GymManagmentMVC02.Repositories.Interfaces;
+using GymManagmentMVC02.Repositories.Interfaces.Services.Implemntation;
+using GymManagmentMVC02.Repositories.Interfaces.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymManagmentMVC02
 {
     public class Program
@@ -6,6 +13,16 @@ namespace GymManagmentMVC02
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            #region DI
+                builder.Services.AddDbContext<GymDbContext>(options =>
+                {
+                    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                });
+            builder.Services.AddScoped<IplanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
+            builder.Services.AddScoped<IplanService, PlanService>();
+
+            #endregion
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
