@@ -1,8 +1,8 @@
 using GymManagmentMVC02.Models.Configurations;
 using GymManagmentMVC02.Repositories.Implemintations;
 using GymManagmentMVC02.Repositories.Interfaces;
-using GymManagmentMVC02.Repositories.Interfaces.Services.Implemntation;
-using GymManagmentMVC02.Repositories.Interfaces.Services.Interfaces;
+using GymManagmentMVC02.Services.Implementation;
+using GymManagmentMVC02.Services.Interfaceis;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentMVC02
@@ -21,6 +21,8 @@ namespace GymManagmentMVC02
             builder.Services.AddScoped<IplanRepo, PlanRepo>();
             builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
             builder.Services.AddScoped<IplanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             #endregion
             // Add services to the container.

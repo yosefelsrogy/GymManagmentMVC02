@@ -1,9 +1,13 @@
 ﻿
 @model EditPlanViewModel
 
+@{
+    ViewData["Title"] = "PlanEdit";
+}
+
 <div class="page-head">
     <div>
-        <h1 class="page-title">Edit plan</h1>
+        <h1 class="page-title">@ViewData["Title"]</h1>
         <p class="page-sub">Changes apply to new memberships only.</p>
     </div>
 </div>
@@ -19,7 +23,7 @@
 <form asp-action="Edit" method="post" class="card-r form-card">
 
     <div>
-        asp-validation-summary="ModelOnly class="text-danger"
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     </div>
     <div class="form-section">
         <div class="form-grid">
@@ -57,3 +61,8 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+@*Client-side validation scripts =>dont send requests before validation*@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

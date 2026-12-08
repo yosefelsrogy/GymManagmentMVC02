@@ -5,7 +5,7 @@ namespace GymManagmentMVC02.Repositories.Interfaces
 {
     public interface IMemberShipRepo
     {
-        public Task<bool> AnyAsync(Expression<Func<PlanMember,bool>> Ex, CancellationToken ct = default);
+        public Task<bool> AnyAsync(Expression<Func<PlanMember,bool>> Id, CancellationToken ct = default);
      
     }
 }
