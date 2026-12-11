@@ -5,7 +5,7 @@ namespace GymManagmentMVC02.Models
     public class Trainer:Human
     {
 
-        public Speciality Special { get; set; }
+        public Specialties Special { get; set; }
 
 
         public List<Session> sessions = new List<Session>();

@@ -1,4 +1,4 @@
-﻿namespace GymManagmentMVC02.ViewModels
+﻿namespace GymManagmentMVC02.ViewModels.Plan
 {
     public class GetEditPlanVm
     {

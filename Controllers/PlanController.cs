@@ -1,7 +1,7 @@
 ﻿using GymManagmentMVC02.Models.Configurations;
 using GymManagmentMVC02.Repositories.Interfaces;
 using GymManagmentMVC02.Services.Interfaceis;
-using GymManagmentMVC02.ViewModels;
+using GymManagmentMVC02.ViewModels.Plan;
 using Microsoft.AspNetCore.Mvc;
 namespace GymManagmentMVC02.Controllers
 {

@@ -6,7 +6,7 @@ namespace GymManagmentMVC02.Models
     {
         public string Name { get; set; } = default!;
         public string Email { get; set; } = default!; 
-        public string Phone { get; set; }
+        public string? Phone { get; set; }
         public Address Address { get; set; } = default!;
 
         public DateOnly DOB { get; set; }

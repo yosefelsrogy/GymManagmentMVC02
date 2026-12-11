@@ -1,4 +1,5 @@
 using GymManagmentMVC02.Models.Configurations;
+using GymManagmentMVC02.Profiles;
 using GymManagmentMVC02.Repositories.Implemintations;
 using GymManagmentMVC02.Repositories.Interfaces;
 using GymManagmentMVC02.Services.Implementation;
@@ -13,17 +14,22 @@ namespace GymManagmentMVC02
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            #region DI
-                builder.Services.AddDbContext<GymDbContext>(options =>
-                {
-                    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-                });
+            #region DI 
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             builder.Services.AddScoped<IplanRepo, PlanRepo>();
             builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
             builder.Services.AddScoped<IplanService, PlanService>();
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile (new MappingProfile());
+             });
             #endregion
             // Add services to the container.
             builder.Services.AddControllersWithViews();

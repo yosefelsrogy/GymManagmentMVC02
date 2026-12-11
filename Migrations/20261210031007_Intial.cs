@@ -3,10 +3,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace GymManagmentMVC02.Migrations;
 
 /// <inheritdoc />
-public partial class _20261204181813_Intial : Migration
+public partial class _20261210031007_Intial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,7 +19,7 @@ public partial class _20261204181813_Intial : Migration
             {
                 Id = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
-                Photo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                Photo = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 Address_BuildingNumber = table.Column<int>(type: "int", nullable: false),
                 Address_City = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Address_Street = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -136,6 +138,16 @@ public partial class _20261204181813_Intial : Migration
                     principalTable: "Trainers",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.InsertData(
+            table: "Plans",
+            columns: new[] { "Id", "Description", "DurationDays", "IsActive", "Name", "Price", "UpdatedAt" },
+            values: new object[,]
+            {
+                { 1, "Basic fitness plan", 30, false, "Basic Plan", 400m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                { 2, "Premium fitness plan", 90, false, "Premium Plan", 850m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                { 3, "Vip fitness plan", 365, false, "Vip Plan", 1500m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) }
             });
 
         migrationBuilder.CreateIndex(

@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+namespace GymManagmentMVC02.ViewModels.Plan;
+using System.ComponentModel.DataAnnotations;
 
-namespace GymManagmentMVC02.ViewModels
-{
-    public class EditPlanViewModel
+public class EditPlanViewModel
     {
         [Required(ErrorMessage = "Name is required")]
         public string Name { get; set; }
@@ -18,4 +18,3 @@ namespace GymManagmentMVC02.ViewModels
         [Range(1, 365, ErrorMessage = "Duration must be between 1 and 365 days")]
         public int DurationDays { get; set; }
     }
-}

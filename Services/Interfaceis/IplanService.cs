@@ -1,4 +1,4 @@
-﻿using GymManagmentMVC02.ViewModels;
+﻿using GymManagmentMVC02.ViewModels.Plan;
 
 namespace GymManagmentMVC02.Services.Interfaceis
 {

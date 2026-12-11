@@ -1,6 +1,6 @@
 ﻿using GymManagmentMVC02.Repositories.Interfaces;
 using GymManagmentMVC02.Services.Interfaceis;
-using GymManagmentMVC02.ViewModels;
+using GymManagmentMVC02.ViewModels.Plan;
 
 namespace GymManagmentMVC02.Services.Implementation
 {

@@ -2,7 +2,7 @@
 {
     public class Member:Human
     {
-        public string Photo { get; set; }
+        public string? Photo { get; set; }
         public List<PlanMember> Plans { get; set; }  
     }
 }

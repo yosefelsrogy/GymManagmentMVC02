@@ -1,6 +1,6 @@
 ﻿namespace GymManagmentMVC02.Models.Enums
 {
-    public enum Speciality
+    public enum Specialties
     {
         Yoga,
         Fitness,

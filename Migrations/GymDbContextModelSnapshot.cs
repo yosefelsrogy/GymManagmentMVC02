@@ -17,7 +17,7 @@ partial class GymDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204182623_SeadingPlans";
+    public override string LastMigrationId => "20261210031007_Intial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -61,7 +61,6 @@ partial class GymDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("varchar(11)");
 
                 b.Property<string>("Photo")
-                    .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTime>("UpdatedAt")

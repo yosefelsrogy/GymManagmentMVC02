@@ -1,15 +1,23 @@
-﻿using GymManagmentMVC02.Repositories.Interfaces;
+﻿using AutoMapper;
+using GymManagmentMVC02.Models;
+using GymManagmentMVC02.Repositories.Interfaces;
 using GymManagmentMVC02.Services.Interfaceis;
 using GymManagmentMVC02.ViewModels;
+using GymManagmentMVC02.ViewModels.Trainer;
 
 namespace GymManagmentMVC02.Services.Implementation
 {
     public class MemberService : IMemberService
     {
         public readonly IMemberRepo _memberRepo;
-        public MemberService(IMemberRepo MemRepo)
+        public readonly IMapper _mapper;
+        public readonly IMemberShipRepo _MemberShipRepo;
+        public MemberService(IMemberRepo MemRepo, IMapper mapper, IMemberShipRepo memberShipRepo)
         {
             _memberRepo = MemRepo;
+            this._mapper = mapper;
+            this._MemberShipRepo = memberShipRepo;
+
         }
 
 
@@ -17,17 +25,9 @@ namespace GymManagmentMVC02.Services.Implementation
         {
             var member =await _memberRepo.GetByIdAsync(id, ct);
            
-            var memberViewModel = new MemberDetailsViewModel
-            {
-                Id = member.Id,
-                Name = member.Name,
-                Email = member.Email,
-                Phone = member.Phone,
-                Gender = member.Gender.ToString(),
-                Address= $"{member.Address.Street}, {member.Address.City}- {member.Address.Street}- {member.Address.BuildingNumber}"
-            };
+            var memberVM = _mapper.Map<MemberDetailsViewModel>(member);
 
-            return memberViewModel;
+            return memberVM;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllPlansAsync(CancellationToken ct = default)
@@ -42,6 +42,52 @@ namespace GymManagmentMVC02.Services.Implementation
                 Phone = m.Phone,
                 Gender = m.Gender.ToString(),
             });
+        }
+
+        public async Task<bool> AddAsync(CreateMemberViewModel CreateMemberVM, CancellationToken ct = default)
+        {
+            if (await _memberRepo.CheckEmailPhoneAsync(m => m.Email == CreateMemberVM.Email || m.Phone == CreateMemberVM.Phone, ct))
+            return false;
+
+            var member = _mapper.Map<Member>(CreateMemberVM);
+            var Result = await _memberRepo.AddAsync(member, ct) > 0;
+            return Result;
+        }
+
+        public async Task<UpdateMemberViewModel> GetMemberForUpdateAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepo.GetByIdAsync(id, ct);
+            if(member == null) return null; 
+            return _mapper.Map<UpdateMemberViewModel>(member);
+        }
+
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel updateMemberVM, CancellationToken ct = default)
+        {
+            var member = await _memberRepo.GetByIdAsync(id, ct);
+            if (member is null) return false;
+            
+                var emailPhoneExists = await _memberRepo.CheckEmailPhoneAsync(m=>m.Id != id && (m.Email == updateMemberVM.Email || m.Phone == updateMemberVM.Phone), ct);
+                if (emailPhoneExists)
+                {
+                    return false;
+                }
+               
+                _mapper.Map(updateMemberVM, member);
+
+               
+            return  await _memberRepo.UpdateAsync(member, ct) > 0;
+
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepo.GetByIdAsync(id, ct);
+            if (member is null) return false;
+
+            var flag = await _MemberShipRepo.AnyAsync(m => m.MemberId == id && m.EndDate > DateTime.Now, ct);
+            if (flag) return false;
+
+            return await _memberRepo.DeleteAsync(member, ct)>0;
         }
     }
 }
