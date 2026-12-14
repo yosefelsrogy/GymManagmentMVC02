@@ -5,7 +5,11 @@ namespace GymManagmentMVC02.ViewModels.Trainer
 {
     public class CreateMemberViewModel
     {
-      //     public int Id { get; set; }
+        //     public int Id { get; set; }
+
+        [Required(ErrorMessage = "Profile photo is required")]
+        [Display(Name = "Profile Photo")]
+        public IFormFile PhotoFile { get; set; } = default!;
 
         [Required(ErrorMessage = "Name is required")]
             [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]

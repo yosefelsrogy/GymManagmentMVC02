@@ -13,8 +13,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GymManagmentMVC02.Migrations;
 
 [DbContext(typeof(GymDbContext))]
-[Migration("20261210031007_Intial")]
-partial class _20261210031007_Intial
+[Migration("20261211070005_PlanSeading")]
+partial class _20261211070005_PlanSeading
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -165,42 +165,7 @@ partial class _20261210031007_Intial
 
                 b.ToTable("Plans", t =>
                     {
-                        t.HasCheckConstraint("Plans_Duration", "DurationDays Between 1 And 365");
-                    });
-
-                b.HasData(
-                    new
-                    {
-                        Id = 1,
-                        CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        Description = "Basic fitness plan",
-                        DurationDays = 30,
-                        IsActive = false,
-                        Name = "Basic Plan",
-                        Price = 400m,
-                        UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                    },
-                    new
-                    {
-                        Id = 2,
-                        CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        Description = "Premium fitness plan",
-                        DurationDays = 90,
-                        IsActive = false,
-                        Name = "Premium Plan",
-                        Price = 850m,
-                        UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                    },
-                    new
-                    {
-                        Id = 3,
-                        CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        Description = "Vip fitness plan",
-                        DurationDays = 365,
-                        IsActive = false,
-                        Name = "Vip Plan",
-                        Price = 1500m,
-                        UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        t.HasCheckConstraint("CK_Plans_DurationDays", "[DurationDays] BETWEEN 1 AND 365");
                     });
             });
 

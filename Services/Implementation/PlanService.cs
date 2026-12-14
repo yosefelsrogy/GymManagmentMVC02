@@ -14,7 +14,7 @@ namespace GymManagmentMVC02.Services.Implementation
 
         public async Task<IEnumerable<GetEditPlanVm>> GetAllPlanAsync(CancellationToken ct)
         {
-            var plans = await planRepo.GetAllPlansAsync(ct);
+            var plans = await planRepo.GetAllPlansAsync(null,ct);
             var planViewModels = plans.Select(p => new GetEditPlanVm
             {
                 Id = p.Id,

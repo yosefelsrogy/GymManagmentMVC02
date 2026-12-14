@@ -12,12 +12,18 @@ namespace GymManagmentMVC02.Services.Implementation
         public readonly IMemberRepo _memberRepo;
         public readonly IMapper _mapper;
         public readonly IMemberShipRepo _MemberShipRepo;
-        public MemberService(IMemberRepo MemRepo, IMapper mapper, IMemberShipRepo memberShipRepo)
+        private readonly IAttachmentService attachment;
+
+        public MemberService(IMemberRepo MemRepo,
+                                IMapper mapper, 
+                                    IMemberShipRepo memberShipRepo,
+                                        IAttachmentService attachment
+                                                )
         {
             _memberRepo = MemRepo;
             this._mapper = mapper;
             this._MemberShipRepo = memberShipRepo;
-
+            this.attachment = attachment;
         }
 
 
@@ -46,11 +52,20 @@ namespace GymManagmentMVC02.Services.Implementation
 
         public async Task<bool> AddAsync(CreateMemberViewModel CreateMemberVM, CancellationToken ct = default)
         {
-            if (await _memberRepo.CheckEmailPhoneAsync(m => m.Email == CreateMemberVM.Email || m.Phone == CreateMemberVM.Phone, ct))
+            if (await _memberRepo.AnyAsync(m => m.Email == CreateMemberVM.Email || m.Phone == CreateMemberVM.Phone, ct))
             return false;
 
+           using var stream = CreateMemberVM.PhotoFile.OpenReadStream();
+            var Photo = await attachment.UploadAsync(stream,CreateMemberVM.PhotoFile.FileName,"MembersPhoto",ct);
+            
             var member = _mapper.Map<Member>(CreateMemberVM);
+            member.Photo = Photo;
+
             var Result = await _memberRepo.AddAsync(member, ct) > 0;
+            if(Result == false)
+            {
+                attachment.Delete(member.Photo,"MembersPhoto");
+            }
             return Result;
         }
 
@@ -66,7 +81,7 @@ namespace GymManagmentMVC02.Services.Implementation
             var member = await _memberRepo.GetByIdAsync(id, ct);
             if (member is null) return false;
             
-                var emailPhoneExists = await _memberRepo.CheckEmailPhoneAsync(m=>m.Id != id && (m.Email == updateMemberVM.Email || m.Phone == updateMemberVM.Phone), ct);
+                var emailPhoneExists = await _memberRepo.AnyAsync(m=>m.Id != id && (m.Email == updateMemberVM.Email || m.Phone == updateMemberVM.Phone), ct);
                 if (emailPhoneExists)
                 {
                     return false;
@@ -75,7 +90,7 @@ namespace GymManagmentMVC02.Services.Implementation
                 _mapper.Map(updateMemberVM, member);
 
                
-            return  await _memberRepo.UpdateAsync(member, ct) > 0;
+            return  await _memberRepo.UpdateAsync( ct) > 0;
 
         }
 
@@ -87,7 +102,18 @@ namespace GymManagmentMVC02.Services.Implementation
             var flag = await _MemberShipRepo.AnyAsync(m => m.MemberId == id && m.EndDate > DateTime.Now, ct);
             if (flag) return false;
 
-            return await _memberRepo.DeleteAsync(member, ct)>0;
+            var result = await _memberRepo.DeleteAsync(member, ct)>0;
+            if(result && member.Photo is not null)
+            {
+                attachment.Delete(member.Photo, "MembersPhoto");
+            }
+            return result;
+        }
+
+        public Task<string?> GetmemberPhotoAsync(int id, CancellationToken ct = default)
+        {
+           return _memberRepo.GetPhotoAsync(id, ct);
+
         }
     }
 }

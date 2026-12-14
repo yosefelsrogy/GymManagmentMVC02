@@ -2,19 +2,24 @@
 using GymManagmentMVC02.Models.Configurations;
 using GymManagmentMVC02.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace GymManagmentMVC02.Repositories.Implemintations
 {
-    public class PlanRepo : IplanRepo
+    public class PlanRepo : GenericRepo<Plans>, IplanRepo
     {
+
         private readonly GymDbContext DbContext;
-        public PlanRepo(GymDbContext cont)
+        public PlanRepo(GymDbContext cont) : base(cont)
         {
             this.DbContext = cont;
         }
-        public async Task<List<Plans>> GetAllPlansAsync(CancellationToken ct = default)
+        public async Task<List<Plans>> GetAllPlansAsync(Expression<Func<Plans, bool>>? predicate, CancellationToken ct = default)
         {
-            return await DbContext.Plans.AsNoTracking().ToListAsync();
+
+            return predicate is null ?
+                await DbContext.Plans.AsNoTracking().ToListAsync()
+                : await DbContext.Plans.AsNoTracking().Where(predicate).ToListAsync();
         }
 
 

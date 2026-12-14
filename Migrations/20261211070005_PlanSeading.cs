@@ -3,12 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
 namespace GymManagmentMVC02.Migrations;
 
 /// <inheritdoc />
-public partial class _20261210031007_Intial : Migration
+public partial class _20261211070005_PlanSeading : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -55,7 +53,7 @@ public partial class _20261210031007_Intial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_Plans", x => x.Id);
-                table.CheckConstraint("Plans_Duration", "DurationDays Between 1 And 365");
+                table.CheckConstraint("CK_Plans_DurationDays", "[DurationDays] BETWEEN 1 AND 365");
             });
 
         migrationBuilder.CreateTable(
@@ -138,16 +136,6 @@ public partial class _20261210031007_Intial : Migration
                     principalTable: "Trainers",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
-            });
-
-        migrationBuilder.InsertData(
-            table: "Plans",
-            columns: new[] { "Id", "Description", "DurationDays", "IsActive", "Name", "Price", "UpdatedAt" },
-            values: new object[,]
-            {
-                { 1, "Basic fitness plan", 30, false, "Basic Plan", 400m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
-                { 2, "Premium fitness plan", 90, false, "Premium Plan", 850m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
-                { 3, "Vip fitness plan", 365, false, "Vip Plan", 1500m, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) }
             });
 
         migrationBuilder.CreateIndex(

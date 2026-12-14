@@ -1,3 +1,4 @@
+
 using GymManagmentMVC02.Models.Configurations;
 using GymManagmentMVC02.Profiles;
 using GymManagmentMVC02.Repositories.Implemintations;
@@ -10,7 +11,7 @@ namespace GymManagmentMVC02
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -21,11 +22,18 @@ namespace GymManagmentMVC02
             });
             builder.Services.AddScoped<IplanRepo, PlanRepo>();
             builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
-            builder.Services.AddScoped<IplanService, PlanService>();
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
+            builder.Services.AddScoped<ISessionRepo, SessionRepo>();
+            builder.Services.AddScoped(typeof(IGenericRepo<>), typeof(GenericRepo<>));
+
+            builder.Services.AddScoped<IplanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
-            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();          
+            builder.Services.AddScoped<IAnalyticalService, AnalyticalService>();          
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile (new MappingProfile());
@@ -35,6 +43,8 @@ namespace GymManagmentMVC02
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+
+            await app.MigrateSeeding();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

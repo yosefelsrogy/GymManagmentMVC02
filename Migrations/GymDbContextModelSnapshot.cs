@@ -17,7 +17,7 @@ partial class GymDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210031007_Intial";
+    public override string LastMigrationId => "20261211070005_PlanSeading";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -167,42 +167,7 @@ partial class GymDbContextModelSnapshot : ModelSnapshot
 
                 b.ToTable("Plans", t =>
                     {
-                        t.HasCheckConstraint("Plans_Duration", "DurationDays Between 1 And 365");
-                    });
-
-                b.HasData(
-                    new
-                    {
-                        Id = 1,
-                        CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        Description = "Basic fitness plan",
-                        DurationDays = 30,
-                        IsActive = false,
-                        Name = "Basic Plan",
-                        Price = 400m,
-                        UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                    },
-                    new
-                    {
-                        Id = 2,
-                        CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        Description = "Premium fitness plan",
-                        DurationDays = 90,
-                        IsActive = false,
-                        Name = "Premium Plan",
-                        Price = 850m,
-                        UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
-                    },
-                    new
-                    {
-                        Id = 3,
-                        CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                        Description = "Vip fitness plan",
-                        DurationDays = 365,
-                        IsActive = false,
-                        Name = "Vip Plan",
-                        Price = 1500m,
-                        UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        t.HasCheckConstraint("CK_Plans_DurationDays", "[DurationDays] BETWEEN 1 AND 365");
                     });
             });
 

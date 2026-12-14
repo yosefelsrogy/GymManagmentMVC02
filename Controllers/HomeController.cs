@@ -1,4 +1,5 @@
 using GymManagmentMVC02.Models;
+using GymManagmentMVC02.Services.Interfaceis;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -6,9 +7,16 @@ namespace GymManagmentMVC02.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly IAnalyticalService analyticalService;
+
+        public HomeController(IAnalyticalService analyticalService)
+                {
+            this.analyticalService = analyticalService;
+        }
+        public async Task<IActionResult> Index(CancellationToken ct =default)
         {
-            return View();
+            var result = await analyticalService.GetAnalyticalDataAsync(ct);
+            return View(result);
         }
 
         public IActionResult Privacy()

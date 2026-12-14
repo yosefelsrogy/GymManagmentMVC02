@@ -1,4 +1,5 @@
 ﻿using GymManagmentMVC02.Repositories.Interfaces;
+using GymManagmentMVC02.Services.Implementation;
 using GymManagmentMVC02.Services.Interfaceis;
 using GymManagmentMVC02.ViewModels;
 using GymManagmentMVC02.ViewModels.Trainer;
@@ -10,10 +11,13 @@ namespace GymManagmentMVC02.Controllers
     {
         readonly IMemberRepo _memberRepo;
         readonly IMemberService _memberService;
-        public MemberController(IMemberRepo memberRepo, IMemberService memberService)
+        private readonly IAttachmentService attachmentService;
+
+        public MemberController(IMemberRepo memberRepo, IMemberService memberService,IAttachmentService attachmentService)
         {
             _memberRepo = memberRepo;
             _memberService = memberService;
+            this.attachmentService = attachmentService;
         }
         public async Task<IActionResult> Index()
         {
@@ -112,6 +116,17 @@ namespace GymManagmentMVC02.Controllers
             return RedirectToAction("Index");
         }
 
-
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id, CancellationToken ct = default)
+        {
+            //Db
+            var photo = await _memberService.GetmemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photo)) return NotFound();
+            //Application
+            var fileInapp = attachmentService.GetFile(photo, "MembersPhoto");
+            if (fileInapp is null) return NotFound();
+            return File(fileInapp.Value.stream, fileInapp.Value.ContentType);
+            //=>view
+        }
     }
 }

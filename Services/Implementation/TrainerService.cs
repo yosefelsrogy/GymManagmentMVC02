@@ -40,7 +40,7 @@ namespace GymManagmentMVC02.Services.Implementation
 
         async Task<bool> ITrainerService.AddAsync(CreateTrainerViewModel CreateTrainerVM, CancellationToken ct)
         {
-            if (await _trainerRepo.CheckEmailPhoneAsync(m => m.Email == CreateTrainerVM.Email || m.Phone == CreateTrainerVM.Phone, ct))
+            if (await _trainerRepo.AnyAsync(m => m.Email == CreateTrainerVM.Email || m.Phone == CreateTrainerVM.Phone, ct))
                 return false;
 
             var trainer = _mapper.Map<Trainer>(CreateTrainerVM);
@@ -81,7 +81,7 @@ namespace GymManagmentMVC02.Services.Implementation
             var trainer = await _trainerRepo.GetByIdAsync(id, ct);
             if (trainer is null) return false;
 
-            var emailPhoneExists = await _trainerRepo.CheckEmailPhoneAsync(m => m.Id != id && (m.Email == updateTrainerVM.Email || m.Phone == updateTrainerVM.Phone), ct);
+            var emailPhoneExists = await _trainerRepo.AnyAsync(m => m.Id != id && (m.Email == updateTrainerVM.Email || m.Phone == updateTrainerVM.Phone), ct);
             if (emailPhoneExists)
             {
                 return false;
@@ -90,7 +90,7 @@ namespace GymManagmentMVC02.Services.Implementation
             _mapper.Map(updateTrainerVM, trainer);
 
 
-            return await _trainerRepo.UpdateAsync(trainer, ct) > 0;
+            return await _trainerRepo.UpdateAsync( ct) > 0;
         }
 
     }

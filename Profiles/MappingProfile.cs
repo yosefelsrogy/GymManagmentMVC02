@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
+using GymManagement.ViewModels.SessionViewModels;
 using GymManagement.ViewModels.Trainer;
 using GymManagement.ViewModels.Trainers;
 using GymManagmentMVC02.Models;
 using GymManagmentMVC02.ViewModels;
+using GymManagmentMVC02.ViewModels.MemberShip;
 using GymManagmentMVC02.ViewModels.Trainer;
 
 namespace GymManagmentMVC02.Profiles
@@ -12,6 +14,8 @@ namespace GymManagmentMVC02.Profiles
         public MappingProfile()
         {
            MemberMapping();
+            MemberShipMapping();
+            SessionMapping();
         }
         public void MemberMapping()
         {
@@ -67,6 +71,36 @@ namespace GymManagmentMVC02.Profiles
                     d.Address.City = s.City;
                     d.UpdatedAt = DateTime.Now;
                 });
+
+        }
+
+        public void MemberShipMapping()
+        {
+            CreateMap<PlanMember, MemberShipViewModel>()
+                .ForMember(m => m.PlanName, opt => opt.MapFrom(s => s.Plan.Name))
+                .ForMember(m=>m.MemberName,o=>o.MapFrom(s=>s.Member.Name));
+            CreateMap<Member, MemberDropdownViewModel>()
+                .ForMember(d => d.MemberId, opt => opt.MapFrom(s => s.Id))
+                .ForMember(d => d.MemberName, opt => opt.MapFrom(s => s.Name));
+            CreateMap<Plans, PlanDropdownViewModel>()
+                .ForMember(d => d.PlanId, opt => opt.MapFrom(s => s.Id))
+                    .ForMember(d => d.PlanName, opt => opt.MapFrom(s => s.Name));
+
+        }
+
+        public void SessionMapping()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(m => m.TrainerName, opt => opt.MapFrom(s => s.Trainer.Name));
+           
+
+
+            //CreateMap<Member, MemberDropdownViewModel>()
+            //    .ForMember(d => d.MemberId, opt => opt.MapFrom(s => s.Id))
+            //    .ForMember(d => d.MemberName, opt => opt.MapFrom(s => s.Name));
+            //CreateMap<Plans, PlanDropdownViewModel>()
+            //    .ForMember(d => d.PlanId, opt => opt.MapFrom(s => s.Id))
+            //        .ForMember(d => d.PlanName, opt => opt.MapFrom(s => s.Name));
 
         }
 

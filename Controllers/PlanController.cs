@@ -58,7 +58,7 @@ namespace GymManagmentMVC02.Controllers
                 return RedirectToAction("Index");
             }
 
-            var hasMemberShips = await memberShipRepo.AnyAsync(x => x.PlanId == Id && x.EndDate > DateTime.Now, ct);
+            var hasMemberShips = await memberShipRepo.AnyAsync( x => x.PlanId == Id && x.EndDate > DateTime.Now, ct);
             if (hasMemberShips)
             {
                 TempData["ErrorMessage"] = "Cannot change status of a plan with active or upcoming memberships.";
