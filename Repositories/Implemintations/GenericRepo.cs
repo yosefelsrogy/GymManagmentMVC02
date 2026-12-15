@@ -21,7 +21,7 @@ namespace GymManagmentMVC02.Repositories.Implemintations
 
         public async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            return await DbContext.Set<TEntity>().FindAsync(id, ct);
+            return await DbContext.Set<TEntity>().FindAsync(new object[] { id }, ct);
         }
 
         public async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
@@ -67,7 +67,8 @@ namespace GymManagmentMVC02.Repositories.Implemintations
         {
             return exp is null ? await DbContext.Set<TEntity>().CountAsync(ct) :
                     await DbContext.Set<TEntity>().CountAsync(exp, ct);
-            
+
         }
+        
     }
 }

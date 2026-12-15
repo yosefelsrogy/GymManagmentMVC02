@@ -18,5 +18,11 @@ namespace GymManagmentMVC02.Controllers
             var result = await sessionService.GetAllSessions(ct);
             return View(result);
         }
+        //[HttpGet]
+        //public async Task<IActionResult> Create(CancellationToken ct=default)
+        //{
+        //    var result = await sessionService.GetAllSessions(ct);
+        //    return View(result);
+        //}
     }
 }
