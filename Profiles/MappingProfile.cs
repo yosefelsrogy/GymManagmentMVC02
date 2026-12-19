@@ -92,7 +92,13 @@ namespace GymManagmentMVC02.Profiles
         {
             CreateMap<Session, SessionViewModel>()
                 .ForMember(m => m.TrainerName, opt => opt.MapFrom(s => s.Trainer.Name));
-           
+            CreateMap<Session,UpdateSessionViewModel>();
+
+
+            CreateMap<UpdateSessionViewModel, Session>();
+            CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<SessionViewModel,Session>();
+            CreateMap<Trainer, TrainerSelectViewModel>();
 
 
             //CreateMap<Member, MemberDropdownViewModel>()

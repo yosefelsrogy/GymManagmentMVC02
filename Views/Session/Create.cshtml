@@ -1,6 +1,7 @@
 ﻿@model CreateSessionViewModel
 @{
     ViewData["Title"] = "Schedule session";
+
 }
 
 <div class="page-head">
@@ -9,6 +10,7 @@
         <p class="page-sub">A trainer can't run two sessions at the same time.</p>
     </div>
 </div>
+
 
 <form asp-action="Create" method="post" class="card-r form-card">
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>

@@ -4,6 +4,7 @@ namespace GymManagement.ViewModels.SessionViewModels
 {
 	public class UpdateSessionViewModel
 	{
+		public int Id { get; set; } 
 		[Required(ErrorMessage = "Description is required")]
 		[StringLength(500, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 500 characters")]
 		public string Description { get; set; } = default!;
@@ -19,6 +20,7 @@ namespace GymManagement.ViewModels.SessionViewModels
 		[Range(1, int.MaxValue, ErrorMessage = "Please choose a trainer")]
 		[Display(Name = "Trainer")]
 		public int TrainerId { get; set; }
+
 
 	}
 }

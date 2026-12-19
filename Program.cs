@@ -1,10 +1,13 @@
 
+using GymManagmentMVC02.DataSeading;
 using GymManagmentMVC02.Models.Configurations;
 using GymManagmentMVC02.Profiles;
 using GymManagmentMVC02.Repositories.Implemintations;
 using GymManagmentMVC02.Repositories.Interfaces;
 using GymManagmentMVC02.Services.Implementation;
 using GymManagmentMVC02.Services.Interfaceis;
+using GymManagmentMVC02.Users;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentMVC02
@@ -16,6 +19,16 @@ namespace GymManagmentMVC02
             var builder = WebApplication.CreateBuilder(args);
 
             #region DI 
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(config =>
+                                {
+                                    config.User.RequireUniqueEmail = true;
+                                    config.Password.RequiredLength = 8;
+                                    config.Lockout.MaxFailedAccessAttempts = 5;
+                                    config.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(2);//default 5m
+                                 }
+                             )
+                               .AddEntityFrameworkStores<GymDbContext>();
+
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
@@ -62,7 +75,7 @@ namespace GymManagmentMVC02
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Plan}/{action=Index}/{id?}")
+                pattern: "{controller=Account}/{action=Login}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
