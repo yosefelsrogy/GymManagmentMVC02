@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace GymManagmentMVC02.Migrations;
 
 /// <inheritdoc />
-public partial class _20261218190628_secondMigration : Migration
+public partial class _20261219084655_intial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

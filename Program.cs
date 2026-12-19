@@ -27,7 +27,7 @@ namespace GymManagmentMVC02
                                     config.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(2);//default 5m
                                  }
                              )
-                               .AddEntityFrameworkStores<GymDbContext>();
+                               .AddEntityFrameworkStores<GymDbContext>().AddDefaultTokenProviders();
 
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
@@ -46,7 +46,9 @@ namespace GymManagmentMVC02
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();          
-            builder.Services.AddScoped<IAnalyticalService, AnalyticalService>();          
+            builder.Services.AddScoped<IAnalyticalService, AnalyticalService>();   
+            builder.Services.AddScoped<IMailService, MailService>();   
+            
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile (new MappingProfile());
@@ -69,7 +71,7 @@ namespace GymManagmentMVC02
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();

@@ -3,6 +3,7 @@ using GymManagmentMVC02.Services.Implementation;
 using GymManagmentMVC02.Services.Interfaceis;
 using GymManagmentMVC02.ViewModels;
 using GymManagmentMVC02.ViewModels.Trainer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagmentMVC02.Controllers
@@ -35,12 +36,13 @@ namespace GymManagmentMVC02.Controllers
             return View(member);
         }
 
-
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
             return View();
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Create(CreateMemberViewModel newMember, CancellationToken ct = default)
