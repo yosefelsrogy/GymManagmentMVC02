@@ -22,7 +22,7 @@ namespace GymManagmentMVC02.Services.Implementation
 
             using var smtp = new SmtpClient();
             await smtp.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
-            await smtp.AuthenticateAsync("roomsmart351@gmail.com", "wpmtsncdxnfbrccq");
+            await smtp.AuthenticateAsync("roomsmart351@gmail.com", "Write gmailPassWord");
             await smtp.SendAsync(mail);
             await smtp.DisconnectAsync(true);
         }
